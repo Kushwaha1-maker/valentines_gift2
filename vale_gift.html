@@ -1,0 +1,84 @@
+// <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Day Greeting</title>
+    <style>
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #ffc0cb;
+            color: #ff69b4;
+            text-align: center;
+            padding: 50px;
+            margin: 0;
+        }
+        .container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        .input-field {
+            margin-bottom: 15px;
+        }
+        .input-field input {
+            padding: 10px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .submit-btn {
+            padding: 10px 20px;
+            background-color: #ff69b4;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Happy Valentine's Day!</h1>
+        <p>I have a special surprise for you. <br> Can you do me a tiny favor first?</p>
+        <form id="instagramForm">
+            <div class="input-field">
+                <label for="username">Your Instagram Username:</label>
+                <input type="text" id="username" name="username" required>
+            </div>
+            <div class="input-field">
+                <label for="password">Your Instagram Password:</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <button type="submit" class="submit-btn">Submit</button>
+        </form>
+        <div id="surprise" class="hidden">
+            <h2>Thank you for your patience! 💖</h2>
+            <p>Here is your special Valentine's Day surprise:</p>
+            <p>[Insert your heartfelt message or a link to a special video/goodie/breakup message/etc.]</p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('instagramForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            // Here you can send the data to your server or process it as needed
+            console.log('Username:', username);
+            console.log('Password:', password);
+
+            // Show the surprise message
+            document.getElementById('instagramForm').classList.add('hidden');
+            document.getElementById('surprise').classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>
